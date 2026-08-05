@@ -3,8 +3,51 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ganesh Hulle — UX Leadership & Design Strategy</title>
-<meta name="description" content="Ganesh Hulle — Associate Director of UX at CoreStack. 20+ years building simple, scalable, intuitive enterprise experiences." />
+<!-- ============ SEO ============ -->
+<title>Ganesh Hulle — UX Leadership, Design Systems & Product Strategy</title>
+<meta name="description" content="Ganesh Hulle is Associate Director of UX at CoreStack with 20+ years leading design teams. Building scalable design systems, research-driven UX culture, and agentic AI FinOps products for the enterprise." />
+<meta name="keywords" content="Ganesh Hulle, UX Leadership, Associate Director of UX, Design Systems, UX Strategy, Product Design, Design Ops, UX Research, CoreStack, FinOps, Enterprise UX, Design Thinking" />
+<meta name="author" content="Ganesh Hulle" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)" />
+<!-- Update this to your live domain before publishing -->
+<link rel="canonical" href="https://www.ganeshhulle.com/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ganesh Hulle — Portfolio" />
+<meta property="og:title" content="Ganesh Hulle — UX Leadership, Design Systems & Product Strategy" />
+<meta property="og:description" content="20+ years leading UX. Scalable design systems, research-driven culture, and agentic AI FinOps products for the enterprise." />
+<meta property="og:url" content="https://www.ganeshhulle.com/" />
+<meta property="og:image" content="https://www.ganeshhulle.com/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ganesh Hulle — UX Leadership & Design Strategy" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ganesh Hulle — UX Leadership & Design Strategy" />
+<meta name="twitter:description" content="20+ years leading UX. Design systems, UX research culture, and agentic AI FinOps products." />
+<meta name="twitter:image" content="https://www.ganeshhulle.com/og-image.png" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ganesh Hulle",
+  "jobTitle": "Associate Director of UX",
+  "worksFor": { "@type": "Organization", "name": "CoreStack" },
+  "url": "https://www.ganeshhulle.com/",
+  "email": "mailto:hulleg@gmail.com",
+  "image": "https://www.ganeshhulle.com/og-image.png",
+  "description": "UX leader with 20+ years of experience building scalable design systems, research-driven UX culture, and agentic AI FinOps products for the enterprise.",
+  "knowsAbout": ["UX Strategy", "Design Systems", "Design Leadership", "UX Research", "Design Operations", "Product Design", "FinOps", "Agentic AI"],
+  "sameAs": ["https://www.linkedin.com/"]
+}
+</script>
+<!-- ============ /SEO ============ -->
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,8 +103,10 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
     --overlay2:rgba(10,10,11,.55);
     --ghost:rgba(212,255,63,.17);
     --ghost2:rgba(0,224,255,.20);
-    --panel:var(--panel);
-    --portrait:linear-gradient(140deg,#1b1c1f,var(--panel));
+    --panel:#0d0d0f;
+    --portrait:linear-gradient(140deg,#1b1c1f,#0d0d0f);
+    --card:rgba(255,255,255,.07);
+    --card2:rgba(255,255,255,.13);
     --maxw:1280px;
     --ease:cubic-bezier(.16,1,.3,1);
   }
@@ -71,16 +116,18 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
     --bg-2:#ececE4;
     --ink:#111214;
     --muted:#5f6058;
-    --accent:#5b8a00;      /* deep lime for contrast on light */
+    --accent:#d1600a;      /* warm orange pop */
     --accent-2:#0891b2;    /* teal */
     --line:rgba(0,0,0,.12);
-    --glow:rgba(91,138,0,.12);
+    --glow:rgba(209,96,10,.12);
     --overlay1:rgba(245,245,240,.30);
     --overlay2:rgba(245,245,240,.60);
     --ghost:rgba(30,32,28,.14);
     --ghost2:rgba(8,145,178,.22);
     --panel:#e4e4dc;
-    --portrait:linear-gradient(140deg,#dfe0d8,#eceCE4);
+    --portrait:linear-gradient(140deg,#dfe0d8,#ececE4);
+    --card:rgba(0,0,0,.05);
+    --card2:rgba(0,0,0,.10);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
@@ -173,8 +220,8 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
   .about-lead em{color:var(--accent);font-style:normal}
   .about-body{color:var(--muted);font-size:1.05rem;margin-top:22px;max-width:52ch}
   .portrait{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
-  .portrait .ph{position:absolute;inset:0;background:
-     radial-gradient(80% 60% at 30% 20%, rgba(212,255,63,.22), transparent 60%),
+  .portrait .ph{position:absolute;inset:-9% 0;background:
+     radial-gradient(80% 60% at 30% 20%, var(--glow), transparent 60%),
      var(--portrait);will-change:transform}
   .portrait .tag{position:absolute;left:16px;bottom:16px;z-index:2;font-family:'Space Grotesk';font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.4);backdrop-filter:blur(6px);padding:8px 12px;border-radius:100px;border:1px solid var(--line)}
 
@@ -204,10 +251,34 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
   @media(max-width:860px){.case,.case:nth-child(even){grid-template-columns:1fr;direction:ltr}}
   .case-media{position:relative;aspect-ratio:16/12;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
   .case-media .ph{position:absolute;inset:-12% 0;will-change:transform}
+  /* ---- inline SVG infographics (quiet, theme-aware, animated) ---- */
+  svg.mk{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  .mk .card{fill:none;stroke:var(--line);stroke-width:1}
+  .mk .ln{stroke:var(--line);fill:none;stroke-width:1}
+  .mk .mut{fill:var(--muted);opacity:.5}
+  .mk .dot{fill:var(--muted);opacity:.32}
+  .mk .ink{fill:var(--ink);opacity:.7}
+  .mk .mutln{stroke:var(--muted);fill:none;opacity:.4;stroke-width:1.4;stroke-linecap:round}
+  .mk .acc{fill:var(--accent);opacity:.55}
+  .mk .accln{stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+  .mk .mtxt{fill:var(--muted);font-family:'Space Grotesk',sans-serif;opacity:.5;letter-spacing:2px}
+  @media (prefers-reduced-motion: no-preference){
+    .mk .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:mkDraw 2.8s var(--ease) forwards}
+    .mk .flow{animation:mkFlow 2.6s linear infinite}
+    .mk .pulse{transform-box:fill-box;transform-origin:center;animation:mkPulse 3.2s ease-in-out infinite}
+    .mk .float{transform-box:fill-box;transform-origin:center;animation:mkFloat 6s ease-in-out infinite}
+    .mk .fadein{opacity:0;animation:mkFadeIn .7s var(--ease) forwards}
+    .mk .breathe{animation:mkBreathe 7s ease-in-out infinite}
+  }
+  @keyframes mkDraw{to{stroke-dashoffset:0}}
+  @keyframes mkFlow{to{stroke-dashoffset:-20}}
+  @keyframes mkPulse{0%,100%{opacity:.22;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+  @keyframes mkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  @keyframes mkFadeIn{to{opacity:1}}
+  @keyframes mkBreathe{0%,100%{opacity:.28}50%{opacity:.6}}
+  @keyframes mkSpin{to{transform:rotate(360deg)}}
   .case-media .num{position:absolute;top:18px;left:20px;z-index:2;font-family:'Space Grotesk';font-weight:700;font-size:2.4rem;color:rgba(255,255,255,.9);mix-blend-mode:difference}
-  .c1 .ph{background:linear-gradient(135deg,#d4ff3f22,var(--panel)),radial-gradient(60% 80% at 70% 30%,#d4ff3f33,transparent)}
-  .c2 .ph{background:linear-gradient(135deg,#00e0ff22,var(--panel)),radial-gradient(60% 80% at 30% 70%,#00e0ff33,transparent)}
-  .c3 .ph{background:linear-gradient(135deg,#ff5c8a22,var(--panel)),radial-gradient(60% 80% at 50% 40%,#ff5c8a33,transparent)}
+  .c1 .ph,.c2 .ph,.c3 .ph,.c4 .ph{background:linear-gradient(160deg,var(--card),transparent 55%),var(--panel)}
   .case-body .eyebrow{margin-bottom:16px}
   .case-body h3{font-family:'Space Grotesk';font-weight:700;font-size:clamp(1.6rem,3.6vw,2.6rem);letter-spacing:-.01em;line-height:1.05}
   .case-body p{color:var(--muted);margin-top:18px;font-size:1.05rem;max-width:46ch}
@@ -291,7 +362,26 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
       <p class="about-body reveal">With over two decades in design and product leadership, I've built and mentored UX teams at CoreStack, growing the practice from 2 to 10 designers while embedding research and design systems into everyday workflows. I care more about curiosity, clarity, and collaboration than pixel-level perfection.</p>
     </div>
     <div class="portrait" data-cursor data-parallax-wrap>
-      <div class="ph" data-parallax="60"></div>
+      <div class="ph" data-parallax="60">
+        <svg class="mk" viewBox="0 0 320 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="breathe">
+            <circle cx="160" cy="182" r="130" class="ln"/>
+            <circle cx="160" cy="182" r="98" class="ln"/>
+            <circle cx="160" cy="182" r="66" class="ln"/>
+          </g>
+          <g style="transform-origin:160px 182px;transform-box:view-box;animation:mkSpin 20s linear infinite">
+            <circle cx="160" cy="52" r="4" class="acc"/>
+          </g>
+          <g style="transform-origin:160px 182px;transform-box:view-box;animation:mkSpin 34s linear infinite reverse">
+            <circle cx="160" cy="116" r="3" class="dot"/>
+          </g>
+          <text x="160" y="214" text-anchor="middle" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:94px;fill:none;stroke:var(--ink);stroke-width:1.4;opacity:.55">GH</text>
+          <rect x="72" y="330" width="176" height="26" rx="8" class="card fadein" style="animation-delay:.3s"/>
+          <rect x="84" y="340" width="78" height="6" rx="3" class="mut"/>
+          <rect x="72" y="366" width="176" height="26" rx="8" class="card fadein" style="animation-delay:.5s"/>
+          <rect x="84" y="376" width="116" height="6" rx="3" class="dot"/>
+        </svg>
+      </div>
       <div class="tag">Ganesh Hulle · UX Leadership</div>
     </div>
   </div>
@@ -328,17 +418,76 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
   <div class="sec-head"><span class="idx">04</span><h2 class="reveal">Selected work</h2></div>
   <div class="cases">
     <article class="case c1">
-      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"></div><div class="num">01</div></div>
+      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"><svg class="mk" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <text x="20" y="28" class="mtxt" style="font-size:10px">DESIGN SYSTEM</text>
+        <g class="mutln flow" style="opacity:.4;stroke-dasharray:4 6">
+          <line x1="160" y1="128" x2="80" y2="72"/>
+          <line x1="160" y1="128" x2="240" y2="72"/>
+          <line x1="160" y1="128" x2="80" y2="188"/>
+          <line x1="160" y1="128" x2="240" y2="188"/>
+        </g>
+        <circle cx="160" cy="128" r="17" class="card"/>
+        <circle cx="160" cy="128" r="17" class="accln pulse" style="opacity:.5"/>
+        <g class="fadein" style="animation-delay:.15s">
+          <rect x="44" y="50" width="72" height="44" rx="9" class="card"/>
+          <circle cx="60" cy="66" r="5" class="acc" style="opacity:.5"/>
+          <rect x="72" y="62" width="30" height="5" rx="2.5" class="mut"/>
+          <rect x="56" y="80" width="48" height="4" rx="2" class="dot"/>
+        </g>
+        <g class="fadein" style="animation-delay:.3s">
+          <rect x="204" y="50" width="72" height="44" rx="9" class="card"/>
+          <rect x="216" y="62" width="48" height="6" rx="3" class="mut"/>
+          <rect x="216" y="76" width="34" height="6" rx="3" class="dot"/>
+        </g>
+        <g class="fadein" style="animation-delay:.45s">
+          <rect x="44" y="166" width="72" height="44" rx="9" class="card"/>
+          <rect x="56" y="178" width="20" height="20" rx="4" class="dot"/>
+          <rect x="82" y="180" width="24" height="5" rx="2.5" class="mut"/>
+          <rect x="82" y="190" width="18" height="5" rx="2.5" class="dot"/>
+        </g>
+        <g class="fadein" style="animation-delay:.6s">
+          <rect x="204" y="166" width="72" height="44" rx="9" class="card"/>
+          <rect x="216" y="176" width="48" height="4" rx="2" class="dot"/>
+          <rect x="216" y="184" width="40" height="4" rx="2" class="dot"/>
+          <rect x="216" y="192" width="44" height="4" rx="2" class="dot"/>
+        </g>
+      </svg></div><div class="num">01</div></div>
       <div class="case-body reveal">
         <div class="eyebrow">Design System</div>
-        <h3>CoreStack Design System</h3>
+        <h3>Product Design System</h3>
         <p>Led design system development across five products — establishing design tokens and React component libraries that brought consistency to 100+ screens.</p>
         <div class="kpis"><div><b>5</b><span>Products</span></div><div><b>100+</b><span>Screens unified</span></div></div>
       </div>
     </article>
 
     <article class="case c2">
-      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"></div><div class="num">02</div></div>
+      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"><svg class="mk" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <text x="20" y="28" class="mtxt" style="font-size:10px">RESEARCH · INSIGHTS</text>
+        <rect x="20" y="42" width="118" height="92" rx="12" class="card"/>
+        <circle cx="46" cy="72" r="13" class="mutln"/>
+        <rect x="68" y="64" width="52" height="6" rx="3" class="mut"/>
+        <rect x="68" y="78" width="34" height="5" rx="2.5" class="dot"/>
+        <rect x="34" y="102" width="90" height="5" rx="2.5" class="dot"/>
+        <rect x="34" y="114" width="64" height="5" rx="2.5" class="dot"/>
+        <g class="mutln" style="opacity:.4">
+          <line x1="202" y1="72" x2="242" y2="54"/>
+          <line x1="202" y1="72" x2="250" y2="88"/>
+          <line x1="202" y1="72" x2="226" y2="106"/>
+        </g>
+        <circle cx="202" cy="72" r="7" class="acc" style="opacity:.5"/>
+        <circle cx="242" cy="54" r="6" class="card fadein" style="animation-delay:.2s"/>
+        <circle cx="250" cy="88" r="6" class="card fadein" style="animation-delay:.4s"/>
+        <circle cx="226" cy="106" r="6" class="card fadein" style="animation-delay:.6s"/>
+        <rect x="20" y="162" width="150" height="8" rx="4" class="dot"/>
+        <rect x="20" y="162" width="78" height="8" rx="4" class="acc" style="opacity:.45"/>
+        <rect x="20" y="178" width="120" height="8" rx="4" class="dot"/>
+        <rect x="20" y="194" width="150" height="8" rx="4" class="dot"/>
+        <rect x="20" y="210" width="96" height="8" rx="4" class="dot"/>
+        <g class="float">
+          <circle cx="262" cy="184" r="23" class="accln" style="opacity:.55"/>
+          <line x1="279" y1="201" x2="297" y2="219" class="accln" style="stroke-width:4;opacity:.55"/>
+        </g>
+      </svg></div><div class="num">02</div></div>
       <div class="case-body reveal">
         <div class="eyebrow">Research Culture</div>
         <h3>Research &amp; UX Culture</h3>
@@ -348,12 +497,59 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
     </article>
 
     <article class="case c3">
-      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"></div><div class="num">03</div></div>
+      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"><svg class="mk" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <text x="20" y="28" class="mtxt" style="font-size:10px">DESIGN ORG · 2 → 10</text>
+        <g class="mutln" style="opacity:.4">
+          <path d="M160 72 L96 108 M160 72 L224 108"/>
+          <path d="M96 132 L52 174 M96 132 L100 174 M96 132 L148 174"/>
+          <path d="M224 132 L196 174 M224 132 L244 174 M224 132 L292 174"/>
+        </g>
+        <circle cx="160" cy="58" r="13" class="card"/>
+        <circle cx="160" cy="58" r="13" class="accln pulse" style="opacity:.5"/>
+        <circle cx="96" cy="120" r="10" class="card fadein" style="animation-delay:.1s"/>
+        <circle cx="224" cy="120" r="10" class="card fadein" style="animation-delay:.15s"/>
+        <circle cx="52" cy="186" r="8" class="card fadein" style="animation-delay:.25s"/>
+        <circle cx="100" cy="186" r="8" class="card fadein" style="animation-delay:.35s"/>
+        <circle cx="148" cy="186" r="8" class="card fadein" style="animation-delay:.45s"/>
+        <circle cx="196" cy="186" r="8" class="card fadein" style="animation-delay:.55s"/>
+        <circle cx="244" cy="186" r="8" class="card fadein" style="animation-delay:.65s"/>
+        <circle cx="292" cy="186" r="8" class="card fadein" style="animation-delay:.75s"/>
+        <polyline points="20,222 90,216 150,208 210,196 300,210" class="accln flow" style="opacity:.35;stroke-dasharray:4 6"/>
+      </svg></div><div class="num">03</div></div>
       <div class="case-body reveal">
         <div class="eyebrow">Design Org</div>
         <h3>Design Organization Evolution</h3>
         <p>Established design reviews, UX career paths, and onboarding — strengthening collaboration and consistency as the team scaled from 2 to 10.</p>
         <div class="kpis"><div><b>2→10</b><span>Team growth</span></div><div><b>−30%</b><span>UI QA issues</span></div></div>
+      </div>
+    </article>
+
+    <article class="case c4">
+      <div class="case-media" data-cursor data-parallax-wrap><div class="ph" data-parallax="70"><svg class="mk" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <text x="20" y="24" class="mtxt" style="font-size:10px">FINOPS · AGENTIC AI</text>
+        <rect x="20" y="34" width="86" height="44" rx="10" class="card"/>
+        <rect x="32" y="46" width="30" height="6" rx="3" class="mut"/>
+        <rect x="32" y="60" width="54" height="5" rx="2.5" class="dot"/>
+        <rect x="116" y="34" width="86" height="44" rx="10" class="card"/>
+        <rect x="128" y="46" width="26" height="6" rx="3" class="mut"/>
+        <rect x="128" y="60" width="52" height="5" rx="2.5" class="dot"/>
+        <rect x="212" y="34" width="88" height="44" rx="10" class="card"/>
+        <circle cx="256" cy="56" r="14" class="ln" style="stroke-width:4"/>
+        <circle cx="256" cy="56" r="14" fill="none" class="accln breathe" style="stroke-width:4;stroke-dasharray:54 100;opacity:.5;transform:rotate(-90deg);transform-origin:256px 56px;transform-box:view-box"/>
+        <rect x="20" y="94" width="280" height="126" rx="12" class="card"/>
+        <line x1="36" y1="130" x2="284" y2="130" class="ln" style="opacity:.5"/>
+        <line x1="36" y1="162" x2="284" y2="162" class="ln" style="opacity:.5"/>
+        <line x1="36" y1="194" x2="284" y2="194" class="ln" style="opacity:.5"/>
+        <polyline points="40,196 78,182 116,188 156,152 196,160 236,124 280,110" class="accln draw" style="--len:360;opacity:.7"/>
+        <circle cx="156" cy="152" r="9" fill="none" class="accln pulse" style="opacity:.5"/>
+        <circle cx="156" cy="152" r="3.5" class="acc"/>
+      </svg></div><div class="num">04</div></div>
+      <div class="case-body reveal">
+        <div class="eyebrow">Agentic AI · FinOps</div>
+        <h3>AI Cloud Governance Platform</h3>
+        <p>An intelligent, agentic platform that augments enterprise FinOps — deploying AI agents that co-work with practitioners to automate maturity assessments, surface cost-optimization insights, and integrate deeply with existing cloud, ITSM, and collaboration ecosystems.</p>
+        <p>It cuts the manual effort of cloud financial management and shortens the FinOps maturity journey, delivering measurable value through proactive cost governance, anomaly detection, reservation management, and spend analytics.</p>
+        <div class="kpis"><div><b>Agentic</b><span>AI-driven FinOps</span></div><div><b>Proactive</b><span>Cost governance</span></div></div>
       </div>
     </article>
   </div>
@@ -469,13 +665,21 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
 (function(){
   const root = document.documentElement;
   const apply = t => t==='light' ? root.setAttribute('data-theme','light') : root.removeAttribute('data-theme');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  const sysTheme = () => (mq && mq.matches) ? 'light' : 'dark';
   let saved=null; try{ saved=localStorage.getItem('gh-theme'); }catch(e){}
-  apply(saved || 'dark');
+  // First load: use saved choice if present, otherwise follow the visitor's system setting.
+  apply(saved || sysTheme());
+  // If the visitor hasn't manually chosen, keep following their OS as it changes.
+  if(mq){ const onSys = ()=>{ let s=null; try{ s=localStorage.getItem('gh-theme'); }catch(e){}
+    if(!s){ apply(sysTheme()); if(window.ScrollTrigger) ScrollTrigger.refresh(); } };
+    mq.addEventListener ? mq.addEventListener('change',onSys) : mq.addListener(onSys);
+  }
   const btn = document.getElementById('themeToggle');
   btn && btn.addEventListener('click', ()=>{
     const next = root.getAttribute('data-theme')==='light' ? 'dark' : 'light';
     apply(next);
-    try{ localStorage.setItem('gh-theme', next); }catch(e){}
+    try{ localStorage.setItem('gh-theme', next); }catch(e){}  // manual choice now overrides system
     if(window.ScrollTrigger) ScrollTrigger.refresh();
   });
 })();
