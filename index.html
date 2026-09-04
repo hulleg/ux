@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Google Search Console: after adding the property (URL-prefix: https://hulleg.github.io/ux/), paste your verification tag here, e.g. <meta name="google-site-verification" content="XXXX" /> -->
+<!-- Google Analytics 4 — replace G-XXXXXXXXXX with your Measurement ID from analytics.google.com -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <!-- ============ SEO ============ -->
-<title>Ganesh Hulle - UX Solutions Expert, UX Leadership, Design Systems & DesignOps</title>
-<meta name="description" content="UX Solutions Expert and UX Leader with 20+ years of experience in enterprise SaaS, Design Systems, DesignOps and product strategy. Mentor, design advisor and UX transformation partner." />
-<meta name="keywords" content="UX solutions consultant, UX leadership consultant, Design Systems consultant, enterprise UX consultant, Product Design Leadership, UX Management" />
+<title>Ganesh Hulle — UX Leadership, Design Systems & Product Strategy</title>
+<meta name="description" content="Ganesh Hulle is Associate Director of UX at CoreStack with 20+ years leading design teams. Building scalable design systems, research-driven UX culture, and agentic AI FinOps products for the enterprise." />
+<meta name="keywords" content="Ganesh Hulle, UX Leadership, Associate Director of UX, Design Systems, UX Strategy, Product Design, Design Ops, UX Research, CoreStack, FinOps, Enterprise UX, Design Thinking" />
 <meta name="author" content="Ganesh Hulle" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)" />
 <!-- Update this to your live domain before publishing -->
-<link rel="canonical" href="https://www.ganeshhulle.com/" />
+<link rel="canonical" href="https://hulleg.github.io/ux/" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Ganesh Hulle — Portfolio" />
 <meta property="og:title" content="Ganesh Hulle — UX Leadership, Design Systems & Product Strategy" />
 <meta property="og:description" content="20+ years leading UX. Scalable design systems, research-driven culture, and agentic AI FinOps products for the enterprise." />
-<meta property="og:url" content="https://www.ganeshhulle.com/" />
-<meta property="og:image" content="https://www.ganeshhulle.com/og-image.png" />
+<meta property="og:url" content="https://hulleg.github.io/ux/" />
+<meta property="og:image" content="https://hulleg.github.io/ux/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Ganesh Hulle — UX Leadership & Design Strategy" />
@@ -29,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ganesh Hulle — UX Leadership & Design Strategy" />
 <meta name="twitter:description" content="20+ years leading UX. Design systems, UX research culture, and agentic AI FinOps products." />
-<meta name="twitter:image" content="https://www.ganeshhulle.com/og-image.png" />
+<meta name="twitter:image" content="https://hulleg.github.io/ux/og-image.png" />
 
 <!-- Structured data -->
 <script type="application/ld+json">
@@ -39,11 +43,17 @@
   "name": "Ganesh Hulle",
   "jobTitle": "Associate Director of UX",
   "worksFor": { "@type": "Organization", "name": "CoreStack" },
-  "url": "https://www.ganeshhulle.com/",
+  "url": "https://hulleg.github.io/ux/",
   "email": "mailto:hulleg@gmail.com",
-  "image": "https://www.ganeshhulle.com/og-image.png",
+  "image": "https://hulleg.github.io/ux/og-image.png",
   "description": "UX leader with 20+ years of experience building scalable design systems, research-driven UX culture, and agentic AI FinOps products for the enterprise.",
   "knowsAbout": ["UX Strategy", "Design Systems", "Design Leadership", "UX Research", "Design Operations", "Product Design", "FinOps", "Agentic AI"],
+  "makesOffer": [
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"UX Consulting"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Fractional UX Leadership"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Design Systems & DesignOps"}},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"UX Research & Strategy"}}
+  ],
   "sameAs": ["https://www.linkedin.com/in/ganeshhulle/", "https://dribbble.com/hulleg", "https://youpic.com/hulleg", "https://www.instagram.com/hulleg/"]
 }
 </script>
@@ -333,6 +343,31 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
   .cta a.mail .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
   .cta a.mail:hover .dot{background:#000;box-shadow:none}
 
+  /* ---- availability badge ---- */
+  .avail{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 15px;border-radius:100px}
+  .avail .pip{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  @media (prefers-reduced-motion: no-preference){.avail .pip{animation:pipPulse 2s ease-in-out infinite}}
+  @keyframes pipPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+  /* ---- CTA buttons ---- */
+  .cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:'Lora',Georgia,serif;font-weight:600;font-size:1.02rem;
+    padding:14px 26px;border-radius:100px;border:1px solid var(--line);transition:transform .35s var(--ease),background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);cursor:none}
+  .btn .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .btn.primary{background:var(--accent);color:#0f0f10;border-color:var(--accent)}
+  .btn.primary .dot{background:#0f0f10}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  /* ---- contact form ---- */
+  .contact-form{max-width:560px;margin:44px auto 0;text-align:left;display:grid;gap:14px}
+  .contact-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.contact-form .row{grid-template-columns:1fr}}
+  .contact-form input,.contact-form select,.contact-form textarea{width:100%;font-family:'Lora',Georgia,serif;font-size:.98rem;
+    color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;outline:none;transition:border-color .3s}
+  .contact-form textarea{min-height:120px;resize:vertical}
+  .contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);opacity:.8}
+  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--accent)}
+  .form-note{font-size:.82rem;color:var(--muted);margin-top:4px;text-align:center}
   footer{border-top:1px solid var(--line);padding:48px 0 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.88rem}
   footer .socials{display:flex;flex-wrap:wrap;gap:24px;margin:14px 0}
   footer a:hover{color:var(--accent)}
@@ -362,13 +397,14 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
 <section class="hero" id="top">
   <div class="hero-bg"><div class="aurora" aria-hidden="true"><span class="w1"></span><span class="w2"></span><span class="w3"></span></div><div class="ghost-word" data-ghost data-shift="-16">CLARITY</div></div>
   <div class="hero-inner wrap">
-    <div class="eyebrow" data-hero>UX Solutions Expert & Design Leader</div>
+    <div class="avail" data-hero><span class="pip"></span>Available for UX consulting &amp; fractional design leadership</div>
+    <div class="eyebrow" data-hero>Turning complexity into clarity — one experience at a time</div>
     <h1 class="display" style="margin-top:18px">
       <span class="line"><span>Ganesh</span></span>
       <span class="line"><span>Hulle</span></span>
     </h1>
     <div class="hero-sub">
-      <p data-hero>Helping organizations solve complex UX challenges, build scalable Design Systems, establish DesignOps practices, and grow high-performing design teams.</p>
+      <p data-hero>Leading UX teams to align user needs, business goals, and technology — crafting simple, scalable, intuitive enterprise experiences.</p>
       <div class="role" data-hero><b>20+ years</b> in design &amp; product leadership</div>
     </div>
   </div>
@@ -617,7 +653,34 @@ var k="1.1.14";function w(r,t,e){return Math.max(r,Math.min(t,e))}function _(r,t
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow reveal" style="margin-bottom:20px">Let's build something intuitive</div>
     <h2 class="reveal">Let's talk.</h2>
-    <a class="mail" href="mailto:hulleg@gmail.com" data-cursor><span class="dot"></span>hulleg@gmail.com</a>
+    <p class="reveal" style="color:var(--muted);max-width:46ch;margin:18px auto 0;font-size:1.05rem">Available for UX consulting, freelance projects, and senior design-leadership roles. Tell me what you're building.</p>
+    <div class="cta-actions reveal">
+      <a class="btn primary" href="mailto:hulleg@gmail.com?subject=UX%20enquiry%20from%20portfolio&amp;body=Hi%20Ganesh%2C%0A%0AI%27d%20like%20to%20talk%20about%3A%20" data-cursor><span class="dot"></span>Email me</a>
+      <!-- BOOK A CALL: replace the href below with your Calendly / cal.com link when you have one. Until then it opens a pre-filled email requesting a call. -->
+      <a class="btn ghost" href="mailto:hulleg@gmail.com?subject=Book%20a%2030-min%20intro%20call&amp;body=Hi%20Ganesh%2C%20I%27d%20like%20to%20book%20a%20call.%20My%20availability%3A%20" data-cursor>Book a call</a>
+      <!-- CV: save your résumé PDF as this exact filename in the same folder as index.html -->
+      <a class="btn ghost" href="Ganesh-Hulle-UX-Resume.pdf" download data-cursor>Download CV&nbsp;↓</a>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="row">
+        <input name="name" type="text" placeholder="Your name" required />
+        <input name="email" type="email" placeholder="Email address" required />
+      </div>
+      <div class="row">
+        <input name="company" type="text" placeholder="Company (optional)" />
+        <select name="intent" required aria-label="What do you need">
+          <option value="" disabled selected>What do you need?</option>
+          <option>UX Consulting</option>
+          <option>Freelance project</option>
+          <option>Full-time / leadership role</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <textarea name="message" placeholder="A few lines about your project or role…" required></textarea>
+      <button class="btn primary" type="submit" data-cursor><span class="dot"></span>Send message</button>
+      <div class="form-note">Or email <a href="mailto:hulleg@gmail.com" style="color:var(--accent)">hulleg@gmail.com</a> directly · replies in 1–2 business days.</div>
+    </form>
   </div>
 </section>
 
@@ -747,6 +810,28 @@ gsap.utils.toArray('[data-ghost]').forEach(el=>{
 
 /* refresh triggers once everything is laid out */
 window.addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+<script>
+(function(){
+  var f=document.getElementById('contactForm'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    var action=f.getAttribute('action')||'';
+    var configured = action.indexOf('YOUR_FORM_ID')===-1;
+    if(!configured){
+      e.preventDefault();
+      var d=new FormData(f);
+      var body="Name: "+(d.get('name')||"")+"\nEmail: "+(d.get('email')||"")+"\nCompany: "+(d.get('company')||"")+"\nNeed: "+(d.get('intent')||"")+"\n\n"+(d.get('message')||"");
+      window.location.href="mailto:hulleg@gmail.com?subject="+encodeURIComponent("Portfolio enquiry — "+(d.get('intent')||"UX"))+"&body="+encodeURIComponent(body);
+      return;
+    }
+    e.preventDefault();
+    var btn=f.querySelector("button[type=submit]"); var old=btn.innerHTML; btn.innerHTML="Sending…";
+    fetch(action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}})
+      .then(function(r){ if(r.ok){ f.innerHTML='<div class="form-note" style="font-size:1.05rem">✓ Thanks — your message is on its way. I will reply within 1–2 business days.</div>'; }
+        else { btn.innerHTML=old; alert("Something went wrong — please email hulleg@gmail.com"); } })
+      .catch(function(){ btn.innerHTML=old; window.location.href="mailto:hulleg@gmail.com"; });
+  });
+})();
 </script>
 </body>
 </html>
