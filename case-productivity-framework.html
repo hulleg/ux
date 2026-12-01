@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Employee Productivity Framework — UX Case Study · Ganesh Hulle</title>
+<meta name="description" content="A UX case study on the Employee Productivity Framework — giving management a clear, fair, and transparent way to visualize productivity from department to resource level and compare expected vs. actual productivity." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f5f5f0" media="(prefers-color-scheme: light)" />
+<link rel="canonical" href="https://hulleg.github.io/ux/case-productivity-framework.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Employee Productivity Framework — UX Case Study" />
+<meta property="og:description" content="Measuring expected vs. actual productivity across an organization — fairly, transparently, and at every level." />
+<meta property="og:url" content="https://hulleg.github.io/ux/case-productivity-framework.html" />
+<meta property="og:image" content="https://hulleg.github.io/ux/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b; --bg-2:#101012; --ink:#f4f4f0; --muted:#8d8d86;
+    --accent:#d4ff3f; --accent-2:#00e0ff; --line:rgba(255,255,255,.10);
+    --card:rgba(255,255,255,.05); --card2:rgba(255,255,255,.09); --panel:#0d0d0f;
+    --glow:rgba(212,255,63,.10); --ease:cubic-bezier(.16,1,.3,1); --maxw:1080px;
+  }
+  [data-theme="light"]{
+    --bg:#f5f5f0; --bg-2:#ececE4; --ink:#111214; --muted:#5f6058;
+    --accent:#d1600a; --accent-2:#0891b2; --line:rgba(0,0,0,.12);
+    --card:rgba(0,0,0,.04); --card2:rgba(0,0,0,.08); --panel:#e7e7df;
+    --glow:rgba(209,96,10,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;line-height:1.65;
+    overflow-x:hidden;transition:background .5s var(--ease),color .5s var(--ease)}
+  ::selection{background:var(--accent);color:#0a0a0b}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+  .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  h1,h2,h3,h4{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+
+  header.nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(20px,5vw,48px);background:var(--bg);background:color-mix(in srgb,var(--bg) 85%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav a.back{font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:9px}
+  .nav a.back .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;
+    color:inherit;display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--ease),border-color .35s}
+  .theme-toggle:hover{transform:rotate(22deg);border-color:var(--accent)}
+  .theme-toggle svg{width:18px;height:18px}
+  .theme-toggle .moon{display:none}
+  [data-theme="light"] .theme-toggle .sun{display:none}
+  [data-theme="light"] .theme-toggle .moon{display:block}
+
+  .hero{position:relative;padding:clamp(56px,10vw,110px) 0 clamp(36px,6vw,64px);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(70% 60% at 82% 0%,var(--glow),transparent 60%);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.2rem,6vw,4.4rem);margin:18px 0 0;max-width:18ch}
+  .hero .lede{font-size:clamp(1.1rem,2.2vw,1.38rem);color:var(--muted);max-width:62ch;margin-top:22px}
+  .meta-grid{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(18px,5vw,50px);margin-top:42px;
+    border-top:1px solid var(--line);padding-top:24px}
+  @media(max-width:680px){.meta-grid{grid-template-columns:1fr 1fr;gap:22px}}
+  .meta-grid .k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .meta-grid .v{font-weight:600;margin-top:6px;font-size:.98rem}
+
+  section.blk{padding:clamp(42px,6.5vw,78px) 0;border-top:1px solid var(--line)}
+  .sec-idx{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:.1em}
+  .blk h2{font-size:clamp(1.6rem,3.8vw,2.5rem);margin:10px 0 18px}
+  .blk h3{font-size:clamp(1.1rem,2.3vw,1.4rem);margin:30px 0 10px}
+  .blk p{max-width:70ch;margin:0 0 16px}
+  .blk p.muted,.muted{color:var(--muted)}
+  .lead{font-size:1.16rem}
+  em.acc{font-style:normal;color:var(--accent)}
+  strong{font-weight:700}
+
+  ul.clean{list-style:none;max-width:72ch;margin:8px 0 18px}
+  ul.clean li{position:relative;padding-left:26px;margin-bottom:12px;color:var(--muted)}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:2px;background:var(--accent);opacity:.7}
+  ul.clean li b{color:var(--ink);font-weight:600}
+
+  /* detail table */
+  .detail{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px}
+  .detail .row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--line)}
+  .detail .row:first-child{border-top:none}
+  @media(max-width:620px){.detail .row{grid-template-columns:1fr}}
+  .detail .row .k{padding:14px 20px;background:var(--card);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .detail .row .v{padding:14px 20px}
+
+  .grid{display:grid;gap:16px;margin-top:22px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .card .role{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+  .card h4{font-size:1.1rem;margin-bottom:8px}
+  .card p{font-size:.96rem;color:var(--muted);margin:0}
+
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .phase .n{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .phase h4{margin:10px 0 12px;font-size:1.2rem}
+  .phase ul{list-style:none} .phase li{color:var(--muted);font-size:.95rem;margin-bottom:6px;padding-left:16px;position:relative}
+  .phase li::before{content:"–";position:absolute;left:0;color:var(--accent)}
+
+  figure{margin:30px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+  figure .fig-body{padding:clamp(18px,3vw,30px)}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{padding:12px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;background:var(--card)}
+  figcaption b{color:var(--ink);font-weight:600}
+  figure.shot img{width:100%;height:auto;display:block}
+  figure.shot .tag{display:flex;align-items:center;gap:8px;padding:11px 18px;border-bottom:1px solid var(--line);
+    background:var(--card);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  figure.shot .tag b{color:var(--accent);font-weight:700}
+
+  .dg .card-s{fill:var(--card2);stroke:var(--line)}
+  .dg .ln{stroke:var(--line);stroke-width:1;fill:none}
+  .dg .mut{fill:var(--muted)} .dg .ink{fill:var(--ink)}
+  .dg .acc{fill:var(--accent)} .dg .acc2{fill:var(--accent-2)}
+  .dg .accln{stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round}
+  .dg .lbl{font-family:'Lora',serif;font-weight:600;fill:var(--ink)}
+  .dg .sub{font-family:'Lora',serif;fill:var(--muted)}
+  .dg .cap{font-family:'Lora',serif;fill:var(--muted);letter-spacing:.06em}
+  @media (prefers-reduced-motion: no-preference){
+    .dg .grow{transform-box:fill-box;transform-origin:bottom;animation:gro 1.1s var(--ease) forwards}
+    .dg .draw{stroke-dasharray:var(--l,600);stroke-dashoffset:var(--l,600);animation:drw 2.4s var(--ease) forwards}
+    .dg .pulse{transform-box:fill-box;transform-origin:center;animation:pls 3s ease-in-out infinite}
+    .dg .fadein{opacity:0;animation:fdi .7s var(--ease) forwards}
+  }
+  @keyframes gro{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes drw{to{stroke-dashoffset:0}}
+  @keyframes pls{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:.85;transform:scale(1.2)}}
+  @keyframes fdi{to{opacity:1}}
+
+  blockquote{border-left:3px solid var(--accent);padding:6px 0 6px 22px;margin:26px 0;font-style:italic;font-size:1.2rem;max-width:60ch}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  .endcta{text-align:center;padding:clamp(56px,9vw,100px) 0}
+  .endcta h2{font-size:clamp(1.8rem,5vw,3rem)}
+  .endcta p{color:var(--muted);max-width:52ch;margin:16px auto 0}
+  .btn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font-weight:600;font-size:1.02rem;
+    padding:14px 28px;border-radius:100px;border:1px solid var(--line);transition:.35s var(--ease)}
+  .btn.primary{background:var(--accent);color:#0f0f10;border-color:var(--accent)}
+  .btn:hover{transform:translateY(-2px)}
+  footer.site{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem;text-align:center}
+  footer.site b{color:var(--ink)}
+
+  /* ---------- print / PDF ---------- */
+  @media print{
+    :root{ --bg:#ffffff; --bg-2:#f3f3ee; --ink:#141414; --muted:#55564f; --accent:#b4540a;
+      --accent-2:#0b6f88; --line:rgba(0,0,0,.18); --card:rgba(0,0,0,.035); --card2:rgba(0,0,0,.07);
+      --panel:#faf9f5; --glow:transparent }
+    @page{ margin:14mm 14mm }
+    header.nav, .theme-toggle, .endcta .btn, .hero::before{ display:none !important }
+    body{ background:#fff; color:#141414 }
+    .reveal{ opacity:1 !important; transform:none !important }
+    section.blk{ padding:16px 0; break-inside:avoid }
+    .hero{ padding:6px 0 14px }
+    figure, .card, .phase, .detail, blockquote, .grid{ break-inside:avoid }
+    .blk h2{ break-after:avoid }
+    a{ color:#141414 }
+    .endcta{ padding:20px 0 }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="back" href="index.html" title="Back to portfolio"><span class="dot"></span>Ganesh Hulle</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">UX Case Study · Product Design · Research</div>
+    <h1>Employee Productivity Framework</h1>
+    <p class="lede">A single, structured way for management to visualize productivity at every level — from department down to an individual resource — and to measure the gap between <em class="acc">expected</em> and <em class="acc">actual</em> productivity, fairly and transparently.</p>
+    <div class="meta-grid">
+      <div><div class="k">Role</div><div class="v">UX/UI Designer &amp; Researcher</div></div>
+      <div><div class="k">Type</div><div class="v">Product component</div></div>
+      <div><div class="k">Duration</div><div class="v">4 weeks (2021)</div></div>
+      <div><div class="k">Deliverable</div><div class="v">Interactive prototype</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 OVERVIEW -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">01 — Overview</div>
+  <h2>Measuring what you can't see</h2>
+  <p class="lead">Every organization competes on how well it deploys its people. Yet most still measure productivity the way they did a decade ago — manually, infrequently, and subjectively.</p>
+  <p>The move to hybrid and distributed project teams only widened the gap. Leaders allocate specialists across many projects at once, but have no systematic, near-real-time way to tell whether the productivity they <em class="acc">expected</em> from a resource is the productivity they are <em class="acc">actually</em> getting. The Employee Productivity Framework set out to close that gap — a readymade, structured way to measure and visualize productivity across the whole organization, so decisions about allocation, capacity, and recognition rest on evidence rather than opinion.</p>
+</div></section>
+
+<!-- 02 PROJECT DETAIL -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">02 — Project detail</div>
+  <h2>At a glance</h2>
+  <div class="detail">
+    <div class="row"><div class="k">Type</div><div class="v">Product component development</div></div>
+    <div class="row"><div class="k">Duration</div><div class="v">4 weeks (concluded 2021)</div></div>
+    <div class="row"><div class="k">Deliverable</div><div class="v">High-fidelity interactive prototype demonstrating the key functionality</div></div>
+    <div class="row"><div class="k">My role</div><div class="v">UX/UI Designer &amp; Researcher — research, IA, interaction design, prototyping</div></div>
+    <div class="row"><div class="k">Methods &amp; tools</div><div class="v">Contextual inquiry, guerrilla interviews, affinity diagramming, empathy mapping, sketching, Adobe XD</div></div>
+  </div>
+</div></section>
+
+<!-- 03 OBJECTIVE -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">03 — Objective</div>
+  <h2>What the framework had to do</h2>
+  <p>Give management a clear interface to <strong>visualize productivity at every level</strong> — from the whole department down to an individual resource — and to measure the difference between <strong>expected productivity</strong> and <strong>actual productivity</strong> across the resources allocated to each project.</p>
+  <p class="muted">In short: turn a slow, subjective, once-a-year rating ritual into a fast, consistent, transparent picture that both managers and employees can trust.</p>
+</div></section>
+
+<!-- 04 MOTIVATION -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">04 — Motivation</div>
+  <h2>How might we make productivity measurement fast, fair, and trusted?</h2>
+  <p>Talking to managers, the same frustration surfaced again and again: rating a resource's productivity took weeks, depended on many stakeholders, happened only once or twice a year, and was easily colored by personal relationships. By the time a number arrived it was stale — and often disputed.</p>
+  <p>That slow, subjective process has a human cost on both sides. Managers feel they are defending numbers they can't fully stand behind; employees feel judged by ratings that don't reflect their real capacity or output. I wanted to replace the ritual with a framework that measures productivity <em class="acc">continuously</em>, calculates it <em class="acc">consistently</em>, and shows its working — so the result is something people believe.</p>
+</div></section>
+
+<!-- 05 PROCESS -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">05 — Process</div>
+  <h2>A user-centered, qualitative approach</h2>
+  <p>I followed a user-centered design process focused on qualitative data collection, using contextual inquiry, affinity diagramming, and empathy mapping to understand how managers assess productivity today and what gets in the way. Insights were condensed into design goals, then taken through a rigorous design-and-feedback cycle; each iteration was validated by user testing and in-class critique.</p>
+  <figure class="dg">
+    <div class="fig-body">
+      <svg viewBox="0 0 900 190" role="img" aria-label="Three-phase process: User Research, Analysis, Design and Iteration">
+        <g>
+          <rect x="20" y="30" width="270" height="130" rx="12" class="card-s"/>
+          <text x="40" y="60" class="cap" font-size="12">PHASE 01</text>
+          <text x="40" y="86" class="lbl" font-size="18">User Research</text>
+          <text x="40" y="112" class="sub" font-size="13">· User interviews</text>
+          <text x="40" y="134" class="sub" font-size="13">· Competitive analysis</text>
+        </g>
+        <g>
+          <rect x="315" y="30" width="270" height="130" rx="12" class="card-s"/>
+          <text x="335" y="60" class="cap" font-size="12">PHASE 02</text>
+          <text x="335" y="86" class="lbl" font-size="18">Analysis</text>
+          <text x="335" y="112" class="sub" font-size="13">· Affinity diagram</text>
+          <text x="335" y="134" class="sub" font-size="13">· Empathy map</text>
+        </g>
+        <g>
+          <rect x="610" y="30" width="270" height="130" rx="12" class="card-s"/>
+          <text x="630" y="60" class="cap" font-size="12">PHASE 03</text>
+          <text x="630" y="86" class="lbl" font-size="18">Design &amp; Iteration</text>
+          <text x="630" y="112" class="sub" font-size="13">· Design goals &amp; pains</text>
+          <text x="630" y="134" class="sub" font-size="13">· Sketches · visual concepts · iterations</text>
+        </g>
+        <path d="M290 95 H315" class="accln"/><path d="M585 95 H610" class="accln"/>
+      </svg>
+    </div>
+    <figcaption><b>The three phases.</b> Research to understand the problem, analysis to focus it, and design to solve it — each loop validated before moving on.</figcaption>
+  </figure>
+</div></section>
+
+<!-- 06 USER RESEARCH -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">06 — User research</div>
+  <h2>Understanding how productivity is judged today</h2>
+  <p>The research goal was to understand how managers currently measure a resource's productivity, and where that process breaks down. I ran user interviews, then studied the tools already on the market.</p>
+
+  <h3>User interviews</h3>
+  <p>I interviewed <strong>5 participants</strong> — managers and team leads accountable for assessing productivity across multiple concurrent projects. They live the problem daily: balancing each resource's capacity against output, and defending ratings to other stakeholders. Each session started retrospectively — how did you rate your team last cycle? — then walked through the spreadsheets and tools they actually use, and the moments where the current process fell apart.</p>
+
+  <h3>Competitive analysis</h3>
+  <p>I studied three tools that attempt to measure workforce productivity, to learn from current approaches and find the gap worth filling:</p>
+  <ul class="clean">
+    <li><b>Clockify</b> — time tracking across tasks and projects.</li>
+    <li><b>Teramind</b> — employee productivity monitoring.</li>
+    <li><b>StayHome.ai</b> — remote productivity tracking.</li>
+  </ul>
+  <p>Across all three, the same gaps showed up for our problem:</p>
+  <ul class="clean">
+    <li>They track <b>activity and time</b>, but none compare actual output against an <b>expected benchmark</b> set for each resource.</li>
+    <li>Productivity is reported as raw activity (hours, app usage), not <b>rolled up from department → team → individual</b>.</li>
+    <li>None separate a resource's <b>capacity</b> from their <b>output</b>, so a part-time or multi-project allocation reads as underperformance.</li>
+    <li>Their monitoring-heavy framing risks <b>eroding employee trust</b> — the opposite of what managers told me they needed.</li>
+  </ul>
+  <p class="muted">The analysis confirmed a real niche: a framework that measures expected vs. actual productivity transparently and rolls it up across the organization — without feeling like surveillance.</p>
+</div></section>
+
+<!-- 07 ANALYSIS / EMPATHY MAP -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">07 — Analysis</div>
+  <h2>What the management user told us</h2>
+  <p>I combined the interview notes into an empathy map for the primary user — the manager accountable for ratings. The quotes were consistent, and they pointed straight at the design goals: people wanted authenticity, automation, benchmarks they control, and transparency.</p>
+
+  <figure class="dg">
+    <div class="fig-body">
+      <svg viewBox="0 0 900 470" role="img" aria-label="Empathy map with Says, Thinks, Does and Feels quadrants around the management user">
+        <line x1="450" y1="30" x2="450" y2="440" class="ln"/>
+        <line x1="40" y1="235" x2="860" y2="235" class="ln"/>
+        <circle cx="450" cy="235" r="46" class="card-s"/>
+        <text x="450" y="230" class="lbl" font-size="13" text-anchor="middle">Management</text>
+        <text x="450" y="248" class="sub" font-size="12" text-anchor="middle">user</text>
+        <!-- SAYS -->
+        <text x="64" y="58" class="cap" font-size="13" fill="var(--accent)">SAYS</text>
+        <text x="64" y="84" class="sub" font-size="13">“I want real performance output across parameters.”</text>
+        <text x="64" y="110" class="sub" font-size="13">“I depend on many stakeholders to define performance.”</text>
+        <text x="64" y="136" class="sub" font-size="13">“I need authentic results, based purely on performance.”</text>
+        <text x="64" y="162" class="sub" font-size="13">“A biased rating can demotivate a good resource.”</text>
+        <!-- THINKS -->
+        <text x="486" y="58" class="cap" font-size="13" fill="var(--accent)">THINKS</text>
+        <text x="486" y="84" class="sub" font-size="13">Some ratings don't reflect a resource's real capacity.</text>
+        <text x="486" y="110" class="sub" font-size="13">Performance rating should be calculated automatically.</text>
+        <text x="486" y="136" class="sub" font-size="13">I should set the benchmark for each resource.</text>
+        <text x="486" y="162" class="sub" font-size="13">There should be total transparency.</text>
+        <!-- DOES -->
+        <text x="64" y="290" class="cap" font-size="13" fill="var(--accent)">DOES</text>
+        <text x="64" y="316" class="sub" font-size="13">Uses a performance-management tool for each rating.</text>
+        <text x="64" y="342" class="sub" font-size="13">Gets a rating only once or twice a year.</text>
+        <text x="64" y="368" class="sub" font-size="13">Waits for all stakeholders to provide their inputs.</text>
+        <!-- FEELS -->
+        <text x="486" y="290" class="cap" font-size="13" fill="var(--accent)">FEELS</text>
+        <text x="486" y="316" class="sub" font-size="13">Overwhelmed by too much information.</text>
+        <text x="486" y="342" class="sub" font-size="13">Afraid of losing a good resource in the process.</text>
+        <text x="486" y="368" class="sub" font-size="13">Hampered by miscommunication.</text>
+        <text x="486" y="394" class="sub" font-size="13">Biased reports breed distrust and insecurity.</text>
+      </svg>
+    </div>
+    <figcaption><b>Empathy map — the management user.</b> The gap between what managers <em>say</em> they want (authentic, parameter-based output) and how they <em>feel</em> (overwhelmed, distrustful) defined the brief.</figcaption>
+  </figure>
+</div></section>
+
+<!-- 08 DESIGN GOALS & PAINS -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">08 — Design goals &amp; pains</div>
+  <h2>Turning insight into direction</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="role">Design goals</div>
+      <ul class="clean" style="margin:0">
+        <li>Help management <b>visualize each resource's performance</b> clearly.</li>
+        <li>Prevent users from being <b>overwhelmed</b> by too much information.</li>
+        <li>Help management and employees <b>build trust</b> in the process.</li>
+        <li>Offer a <b>user-friendly interface</b> for building the underlying benchmarks (the "masters").</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="role">Pains we had to remove</div>
+      <ul class="clean" style="margin:0">
+        <li>It takes <b>too long</b> to get a rating for one individual.</li>
+        <li>Rating is <b>dependent on others</b> and time-consuming.</li>
+        <li>Ratings are sometimes <b>biased by personal relationships</b>.</li>
+        <li>Ratings <b>aren't available</b> when they're actually needed.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 09 SOLUTION / CONCEPT -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">09 — The concept</div>
+  <h2>Expected vs. actual, at every level</h2>
+  <p>The heart of the framework is one comparison made legible: for every resource, set an <strong>expected</strong> productivity benchmark, measure the <strong>actual</strong>, and show the gap — then let a manager roll that view up to a team or a whole department, or drill down to a person.</p>
+
+  <figure class="dg">
+    <div class="fig-body">
+      <svg viewBox="0 0 900 340" role="img" aria-label="Bar chart comparing expected vs actual productivity across five resources">
+        <text x="20" y="28" class="cap" font-size="12">EXPECTED vs ACTUAL PRODUCTIVITY · BY RESOURCE</text>
+        <!-- axis -->
+        <line x1="60" y1="280" x2="860" y2="280" class="ln"/>
+        <line x1="60" y1="60" x2="60" y2="280" class="ln"/>
+        <!-- legend -->
+        <rect x="640" y="40" width="12" height="12" rx="2" class="mut" opacity=".5"/><text x="660" y="51" class="sub" font-size="12">Expected</text>
+        <rect x="748" y="40" width="12" height="12" rx="2" class="acc"/><text x="768" y="51" class="sub" font-size="12">Actual</text>
+        <!-- bars: pairs -->
+        <g>
+          <rect x="100" y="110" width="34" height="170" rx="3" class="mut" opacity=".4"/>
+          <rect x="138" y="140" width="34" height="140" rx="3" class="acc grow" style="animation-delay:.05s"/>
+          <text x="136" y="300" class="sub" font-size="12" text-anchor="middle">R-01</text>
+        </g>
+        <g>
+          <rect x="250" y="120" width="34" height="160" rx="3" class="mut" opacity=".4"/>
+          <rect x="288" y="92" width="34" height="188" rx="3" class="acc grow" style="animation-delay:.15s"/>
+          <text x="286" y="300" class="sub" font-size="12" text-anchor="middle">R-02</text>
+        </g>
+        <g>
+          <rect x="400" y="100" width="34" height="180" rx="3" class="mut" opacity=".4"/>
+          <rect x="438" y="188" width="34" height="92" rx="3" class="acc grow" style="animation-delay:.25s"/>
+          <text x="436" y="300" class="sub" font-size="12" text-anchor="middle">R-03</text>
+        </g>
+        <g>
+          <rect x="550" y="130" width="34" height="150" rx="3" class="mut" opacity=".4"/>
+          <rect x="588" y="120" width="34" height="160" rx="3" class="acc grow" style="animation-delay:.35s"/>
+          <text x="586" y="300" class="sub" font-size="12" text-anchor="middle">R-04</text>
+        </g>
+        <g>
+          <rect x="700" y="110" width="34" height="170" rx="3" class="mut" opacity=".4"/>
+          <rect x="738" y="150" width="34" height="130" rx="3" class="acc grow" style="animation-delay:.45s"/>
+          <text x="736" y="300" class="sub" font-size="12" text-anchor="middle">R-05</text>
+        </g>
+        <!-- gap marker on R-03 -->
+        <circle cx="455" cy="180" r="5" class="acc2 pulse"/>
+        <text x="468" y="176" class="sub" font-size="11" fill="var(--accent-2)">capacity gap flagged</text>
+      </svg>
+    </div>
+    <figcaption><b>The signature view.</b> Muted bars are the expected benchmark; accent bars are actual output. The gap is the story — and it's separated from capacity, so a multi-project resource (R-03) is flagged for review, not penalized.</figcaption>
+  </figure>
+
+  <h3>Sketches</h3>
+  <p>The first step was to outline the product on paper and test it against the four design goals. The idea: an interface that assembles a resource's productivity picture — pulling the expected benchmark and the actual output into one view, and letting a manager move fluidly from department, to project, to person.</p>
+
+  <h3>Visual concepts</h3>
+  <p>With paper-prototype feedback in hand, I moved to an interactive prototype to test the core flows — setting the benchmarks (the "masters"), reading the expected-vs-actual comparison, and drilling through the productivity hierarchy. The scope broadened from a single dashboard into a cross-platform management application, validated in the next round of user testing.</p>
+
+  <h3>The prototype</h3>
+  <p class="muted">Key screens from the high-fidelity prototype — "Efficient." (From the original 2021 prototype; some rows use placeholder data.)</p>
+
+  <figure class="shot">
+    <div class="tag"><b>Product</b> · Efficient — sign in</div>
+    <img src="pf-login.jpg" alt="Efficient productivity app — sign-in screen with brand illustration and login form" loading="lazy" />
+    <figcaption><b>The product.</b> "Efficient" — the identity and entry point for the framework.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="tag"><b>Overview</b> · Organization dashboard</div>
+    <img src="pf-dashboard.jpg" alt="Dashboard showing total resources, departments, projects and technologies, each split into exceeds vs under expectations" loading="lazy" />
+    <figcaption><b>Productivity rolled up across the organization.</b> Resources, departments, projects, and technologies — each split into <em>exceeds</em> vs <em>under</em> expectations, with the biggest movers surfaced on the right.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="tag"><b>Detail</b> · Expected vs actual</div>
+    <img src="pf-myperformance.jpg" alt="Resource performance view: average expected productivity 100 percent versus overall actual 80 percent, with expected and actual output per project" loading="lazy" />
+    <figcaption><b>The comparison made legible.</b> Average expected productivity (100%) against overall actual (80%), and expected-vs-actual output on every project — the heart of the framework, at the individual level.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <div class="tag"><b>Setup</b> · Define productivity framework</div>
+    <img src="pf-framework.jpg" alt="Admin screen for defining a role's productivity framework by selecting influencing parameters and baselines" loading="lazy" />
+    <figcaption><b>Setting the benchmarks — the "masters."</b> Each role's expected baseline is defined through a guided interface (influencing parameters, values, baselines) rather than a spreadsheet — directly serving the goal of a user-friendly way to build the benchmarks.</figcaption>
+  </figure>
+</div></section>
+
+<!-- 10 REFLECTION -->
+<section class="blk"><div class="wrap reveal">
+  <div class="sec-idx">10 — Reflection</div>
+  <h2>What I'd carry forward</h2>
+  <p>The framework's value wasn't a prettier dashboard — it was reframing productivity from an annual verdict into a <em class="acc">continuous, transparent measurement</em> that a manager and an employee could look at together. Making the expected benchmark explicit, and separating capacity from output, is what turned a number people argued about into a conversation they could have.</p>
+  <p class="muted">If I took it further today, I'd automate the capture of "actual" from the tools teams already use, add trend-over-time so a single bad week doesn't define a rating, and keep interrogating the fairness of every benchmark — because a measurement people don't trust is worse than no measurement at all.</p>
+</div></section>
+
+<!-- END CTA -->
+<div class="endcta"><div class="wrap reveal">
+  <div class="eyebrow" style="margin-bottom:16px">Thanks for reading</div>
+  <h2>Designing clarity into complex products</h2>
+  <p>If you're turning a messy, subjective process into something people can see and trust — that's the work I love. Let's talk.</p>
+  <a class="btn primary" href="index.html#contact"><span style="width:9px;height:9px;border-radius:50%;background:#0f0f10;display:inline-block"></span>Get in touch</a>
+</div></div>
+
+<footer class="site"><div class="wrap">Written by <b>Ganesh Hulle</b> — UX Leadership &amp; Design Strategy · Employee Productivity Framework case study</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var apply=function(t){t==='light'?root.setAttribute('data-theme','light'):root.removeAttribute('data-theme');};
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
+  var saved=null; try{saved=localStorage.getItem('gh-theme');}catch(e){}
+  apply(saved||((mq&&mq.matches)?'light':'dark'));
+  var b=document.getElementById('themeToggle');
+  b&&b.addEventListener('click',function(){
+    var n=root.getAttribute('data-theme')==='light'?'dark':'light';
+    apply(n); try{localStorage.setItem('gh-theme',n);}catch(e){}
+  });
+})();
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>
